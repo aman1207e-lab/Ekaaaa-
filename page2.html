@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little World 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Pacifico&family=Caveat:wght@500;600;700&display=swap');
+:root{--pink:#ff8fb8;--pink2:#ffd1e2;--purple:#b9a5ff;--glass:rgba(255,255,255,.75);--ink:#62465f}
+*{box-sizing:border-box}
+body{margin:0;font-family:'DM Sans',sans-serif;color:var(--ink);overflow:hidden;background:#fce4f0}
+button,input,textarea{font:inherit}button{cursor:pointer}
+#desktop{width:100vw;height:100dvh;position:relative;overflow:hidden;background:radial-gradient(circle at 15% 15%,#fff4fa 0,transparent 35%),radial-gradient(circle at 85% 80%,#d9ceff 0,transparent 35%),linear-gradient(135deg,#f8cce0,#e8d8ff 55%,#c8dcff)}
+#desktop:before{content:"";position:absolute;inset:0;pointer-events:none;background-image:radial-gradient(#fff 1px,transparent 1px);background-size:35px 35px;opacity:.4}
+.desktop-title{position:absolute;top:25px;left:28px;color:white;text-shadow:0 2px 12px #a57caa}
+.desktop-title h1{font-family:Pacifico,cursive;font-size:clamp(24px,4vw,42px);margin:0}
+.desktop-title p{margin:4px 0;font-size:12px;letter-spacing:2px}
+.desktop-icons{position:absolute;top:125px;left:25px;bottom:100px;display:flex;flex-direction:column;flex-wrap:wrap;gap:16px;align-content:flex-start;z-index:1}
+.desk-icon{border:0;background:transparent;color:white;width:82px;display:flex;flex-direction:column;align-items:center;gap:6px;text-shadow:0 2px 8px #94749a;font-size:11px}
+.desk-icon .emoji{width:54px;height:54px;border-radius:18px;display:grid;place-items:center;font-size:27px;background:rgba(255,255,255,.4);backdrop-filter:blur(12px);border:1px solid rgba(255,255,255,.6);box-shadow:0 8px 20px #9876a522;transition:.25s}
+.desk-icon:hover .emoji{transform:translateY(-5px) rotate(-5deg);background:#fff9}
+.dock{position:absolute;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:8px;padding:10px 14px;border-radius:24px;background:rgba(255,255,255,.55);backdrop-filter:blur(25px);border:1px solid #ffffffaa;box-shadow:0 10px 35px #876a9a33;z-index:50;max-width:95vw;overflow-x:auto}
+.dock button{border:0;background:#fff9;border-radius:15px;width:43px;height:43px;font-size:21px;flex-shrink:0;transition:.2s}
+.dock button:hover{transform:translateY(-8px) scale(1.08)}
+.clock{position:absolute;right:25px;top:25px;color:white;text-align:right;text-shadow:0 2px 8px #94749a;font-size:13px;z-index:2}
+#windows{position:absolute;inset:0;pointer-events:none;z-index:10}
+.window{pointer-events:auto;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(760px,94vw);height:min(620px,78dvh);min-height:260px;max-height:85dvh;background:rgba(255,250,253,.94);backdrop-filter:blur(22px);border:1px solid white;border-radius:20px;box-shadow:0 25px 80px #70517a45;overflow:hidden;display:flex;flex-direction:column;animation:windowIn .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes windowIn{from{opacity:0;transform:translate(-50%,-46%) scale(.92)}to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+.window.minimized{display:none}
+.window.maximized{width:calc(100vw - 20px);height:calc(100dvh - 90px);top:45%;left:50%}
+.winbar{height:48px;flex-shrink:0;background:linear-gradient(90deg,#ffe0ed,#eee4ff);display:flex;align-items:center;padding:0 14px;gap:9px;border-bottom:1px solid #f3dce9;cursor:grab}
+.winbar:active{cursor:grabbing}.win-controls{display:flex;gap:7px}
+.win-controls button{border:0;width:12px;height:12px;border-radius:50%;padding:0}
+.close{background:#ff777f}.min{background:#ffc75e}.max{background:#71d69b}
+.win-title{font-size:13px;font-weight:700;flex:1;text-align:center;margin-right:48px}
+.win-content{padding:20px;overflow:auto;flex:1;position:relative}
+.window h2{font-family:Pacifico,cursive;font-weight:400;color:#c46e9a}.window h3{color:#a66b99}
+.muted{color:#a88a9f;font-size:12px}
+.primary{border:0;border-radius:13px;padding:11px 17px;color:white;background:linear-gradient(120deg,#ff8fb8,#b69bff);box-shadow:0 5px 15px #d78cb544;font-weight:700}
+.secondary{border:1px solid #f0c8dc;border-radius:12px;padding:10px 14px;color:#a46c91;background:white;font-weight:600}
+.card{background:white;border:1px solid #f7dce9;border-radius:17px;padding:15px;box-shadow:0 7px 20px #dca7c31c}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+textarea,input{border:1px solid #edcadd;background:#fff;border-radius:12px;padding:11px;color:#76566f;outline:none;width:100%}
+textarea:focus,input:focus{border-color:#d38db4;box-shadow:0 0 0 3px #ffd9e966}
+.heart-float{position:absolute;pointer-events:none;animation:floatUp 4s linear forwards;z-index:2}
+@keyframes floatUp{from{transform:translateY(0) scale(.7);opacity:0}15%{opacity:1}to{transform:translateY(-110vh) rotate(30deg);opacity:0}}
+@keyframes swing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes pulse{50%{transform:scale(1.1)}}@keyframes shimmer{to{background-position:200% center}}
+@keyframes snow{to{transform:translateY(110vh) translateX(35px)}}
+@keyframes bloom{from{transform:scale(.1) rotate(-40deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}
+@keyframes glow{50%{box-shadow:0 0 30px #ff91c5}}
+.promise-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 13px;padding:8px 0}
+.promise-wrap{display:flex;flex-direction:column;align-items:center;animation:swing 4s ease-in-out infinite;transform-origin:top center}
+.promise-wrap:nth-child(2n){animation-delay:-1.3s}.promise-wrap:nth-child(3n){animation-delay:-2s}
+.string{height:30px;width:2px;background:#d9a9c3}
+.promise{background:linear-gradient(145deg,#fff5a9,#ffe6b5);width:100%;min-height:130px;padding:14px 11px;border-radius:4px 4px 13px 4px;box-shadow:4px 7px 14px #8f668422;position:relative;text-align:center;display:flex;align-items:center;justify-content:center;font-family:Caveat,cursive;font-size:19px}
+.promise:after{content:"♡";position:absolute;top:5px;right:9px;color:#df8ca9}.promise:nth-child(odd){background:#ffe1ed}
+.sticky-wall{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.sticky{min-height:115px;padding:15px 12px;background:#fff2a9;box-shadow:3px 6px 12px #9a718322;font-family:Caveat,cursive;font-size:19px;text-align:center;display:flex;align-items:center;justify-content:center;transform:rotate(var(--rot));transition:.25s}
+.sticky:nth-child(3n+2){background:#ffdce9}.sticky:nth-child(3n){background:#e8e0ff}.sticky:hover{transform:rotate(0) scale(1.06);z-index:2}
+.meter-heart{font-size:90px;text-align:center;animation:pulse 1s infinite}
+.meter-track{height:18px;border-radius:20px;background:#f3dce8;overflow:hidden}
+.meter-fill{height:100%;width:0;background:linear-gradient(90deg,#ff8fb8,#a58bff);transition:width .1s;border-radius:20px}
+.glitch{animation:glitch .15s infinite}
+@keyframes glitch{0%{transform:translateX(0)}25%{transform:translateX(4px)}50%{transform:translateX(-4px)}75%{transform:translateY(2px)}}
+.garden{min-height:300px;border-radius:20px;padding:20px;background:linear-gradient(#d9edff 0 62%,#9bcf9b 62% 100%);display:grid;grid-template-columns:repeat(4,1fr);gap:12px;align-items:end}
+.plot{height:120px;border-radius:50% 50% 15px 15px;background:#8a634e;display:flex;align-items:center;justify-content:center;font-size:43px;position:relative;cursor:pointer;border:3px solid #a87c62}
+.plot small{position:absolute;bottom:-24px;color:#fff;font-size:10px}.flower{animation:bloom .6s ease-out}
+.christmas{min-height:400px;position:relative;overflow:hidden;border-radius:18px;background:linear-gradient(#182343,#353a65 65%,#d8e7f8);color:white;text-align:center;padding:20px}
+.tree{font-size:150px;line-height:1.4;filter:drop-shadow(0 0 15px #fff5)}.tree.lit{filter:drop-shadow(0 0 25px #ffe58a);animation:glow 2s infinite}
+.snowflake{position:absolute;top:-15px;color:white;animation:snow linear infinite;pointer-events:none}
+.tree-message{background:#ffffff20;border:1px solid #ffffff55;border-radius:15px;padding:13px;margin:10px auto;max-width:500px;backdrop-filter:blur(8px)}
+.hug-heart{font-size:100px;display:block;text-align:center;animation:pulse 1.4s infinite}
+.hug-wave{border:2px solid #ffb5d1;border-radius:50%;width:150px;height:150px;margin:15px auto;animation:wave 2s infinite}
+@keyframes wave{to{transform:scale(1.7);opacity:0}}
+.photo-frame{width:100%;max-height:340px;object-fit:contain;border-radius:15px;background:#fff0f7}
+.quiz-option{display:block;width:100%;text-align:left;margin:8px 0;border:1px solid #f1c9dd;background:#fff;border-radius:12px;padding:12px;color:#805e78}
+.quiz-option.selected{background:#ffe1ed;border-color:#d987b1}
+
+/* Floating Open When letter popup */
+.letter-overlay{position:absolute;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;padding:16px;background:rgba(55,35,65,.28);backdrop-filter:blur(7px);-webkit-backdrop-filter:blur(7px);animation:letterFade .22s ease;pointer-events:auto}
+.letter-popup{width:min(590px,94vw);max-height:min(78dvh,680px);display:flex;flex-direction:column;overflow:hidden;background:rgba(255,250,253,.98);border:1px solid #fff;border-radius:22px;box-shadow:0 25px 80px #50365d55;animation:letterPop .28s cubic-bezier(.2,.8,.2,1)}
+.letter-popup-head{display:flex;align-items:center;gap:10px;padding:13px 16px;background:linear-gradient(100deg,#ffe0ed,#eee4ff);border-bottom:1px solid #f3dce9;flex-shrink:0}
+.letter-popup-title{flex:1;font-weight:800;color:#a66b99}
+.letter-popup-close{width:30px;height:30px;border:0;border-radius:50%;background:#ff8fa8;color:white;font-size:20px;line-height:1}
+.letter-popup-body{padding:22px;overflow:auto;white-space:pre-wrap;line-height:1.9;color:#76566f;font-size:15px}
+@keyframes letterFade{from{opacity:0}to{opacity:1}}
+@keyframes letterPop{from{opacity:0;transform:translateY(14px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(max-width:600px){.letter-popup{width:94vw;max-height:76dvh}.letter-popup-body{padding:17px;font-size:14px}}
+
+@media(max-width:600px){
+.desktop-icons{top:110px;left:8px;right:8px;bottom:85px;display:grid;grid-template-columns:repeat(4,1fr);gap:8px;align-content:start}
+.desk-icon{width:auto;font-size:10px}.desk-icon .emoji{width:47px;height:47px}
+.desktop-title{top:15px;left:14px}.clock{right:13px;top:18px;font-size:10px}
+.dock{bottom:8px;padding:7px;gap:5px}.dock button{width:37px;height:37px;font-size:18px}
+.window{width:96vw;height:78dvh;top:48%}.win-content{padding:13px}
+.promise-wall{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.promise{min-height:120px;font-size:17px}
+.sticky-wall{grid-template-columns:repeat(2,minmax(0,1fr))}.garden{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+<body>
+<div id="desktop">
+<div class="desktop-title"><h1>Our Little World 💗</h1><p>A LITTLE UNIVERSE MADE FOR YOU</p></div>
+<div class="clock"><div id="time"></div><div>Made with love ♡</div></div>
+<div class="desktop-icons" id="icons"></div><div id="windows"></div><div class="dock" id="dock"></div>
+</div>
+<script>
+const apps=[
+{id:'heart',name:'MyHeart.exe',emoji:'💗'},{id:'reasons',name:'ILoveYou.exe',emoji:'💞'},{id:'forever',name:'Forever.exe',emoji:'♾️'},{id:'miss',name:'MissYou.exe',emoji:'🎄'},{id:'quiz',name:'Us.exe',emoji:'🫶🏻'},{id:'surprise',name:'Surprise.exe',emoji:'🎁'},{id:'garden',name:'LoveGarden.exe',emoji:'🌷'},{id:'openwhen',name:'OpenWhen.exe',emoji:'💌'},{id:'story',name:'OurStory.exe',emoji:'📖'},{id:'meter',name:'LoveMeter.exe',emoji:'💘'},{id:'hug',name:'Hug.exe',emoji:'🫂'},{id:'notes',name:'Notes',emoji:'📝'},{id:'music',name:'Music',emoji:'🎵'},{id:'photos',name:'Photos',emoji:'🖼️'},{id:'calendar',name:'Calendar',emoji:'📅'},{id:'internet',name:'Internet',emoji:'🌐'},{id:'settings',name:'Settings',emoji:'⚙️'},{id:'files',name:'My Files',emoji:'📁'}];
+const promises=["I promise I'll never leave uhhh alone again","I promise I'll always takee caree kf uhhh","I promise I'll loveee uhhh only nd love uh so much","I promise I'll support uhhhh even if u're wrong","I promise I'll never cheat on uhhhh","I promise I'll make uh feel so special 😭😭","I promise I'll make uh feel loved","I promise I'll give uhhh 😍 jitne days Hum log long distance rls me hai utni kisses us din jb hum log mile ge 😭😂...","I promise I'll take uhhhh tk the whole world"];
+const reasons=["Your smile makes ordinary days feel special 😭","The way you care about little things","Your random talks","Your understanding","Your beautiful heart","The way you make me laugh","Your cute reactions 😭","How you listen","Your kindness","Your silly side","The comfort in talking to you","Your patience","The way you remember little things","Your honesty","Your laugh","Your random stories","Your encouragement","Your personality","The way you make memories special","Simply because you're you 💗"];
+const missMessages=["Aleeee melaaa bachaaaaa 😭 u're missing me againnnn???? 😭🫶🏻 Awwwww merahhh mwahhhhhh 😭 feel better princess 🤌🏻 tumharee hi saath hai 24/7 😭😭","Bachuuuu ikk ye long distance annoying hoti hai kbhi kbhi 😭 but remember we'll meet oneeee day nd that would be the special day of our lifeee 😭✨","I wishhhh I could teleport rn nddd tumhare sideeee me baith ke tumhariii baate suntee 😭✨ nddddd tumhara dimaag kharab krteeee","One day we'll look back at all these distance days and smile at how much we managed to make beautiful memories anyway. 💗","Even if bachaa humareee mid me koi problems hai currently toh vo theek ho jaaye gi jldi hi 😭🤧💕 i promiseeee","Sending you a pocket-sized hugggg, a forehead kiss, and unlimited love. 😭🫶🏻","Awleeee merahhh bachaaa missing me is a good thing but uske piche time mt waste Kiya kro apna maar khao gi 😭😂🔪","Oneeee dayyyy hum log humare ave hi faltu ke ss dekh ke hasse ge 😂😭 kitne idiot lageeee geee donoooo ek toh cutie se hai","Ekuuuu u're not someone I misssss u're someone jiski presence seeee tbhhh itna acha lgta hai 😭","You're not just someone I miss, you're someone whose presence makes my life feel warmer. 🥹"];
+const openWhenLetters=[
+{title:"Open when you're sad",text:"Helluuuu mela bachaaa 😭🎀💗 If you're opening this rn, I just want you to take a little moment for yourself, okayyy? Tumheee aisa pretend krne ki zarurat nhi hai that everything is ohwkkkk, and you don't have to figure everything out in one day. Sometimes life gets a little overwhelming, and vo completely normall haiii bachaaaa. I wish I could sit beside you rn, listen to everything that's bothering you, and remind you that tummm tbhhh bhot better hoooo. Please don't be too hard on yourself smjhiii, meri bachaaa. You deserve aaaa lotttt offf amannn kaaa loveee. Take a deep breath, drink some water, rest a little, and remember that one difficult day doesn't take away all the beautiful things waiting for you. I love youuu so muchhh 😭🫶🏻💗"},
+{title:"Open when you miss me",text:"Helluuuu mela bachaaaa 😭🎀 Missing me againnn? I wish I could magically appear beside you rn😭😭, nddd vahaaa baith ke apni is cutieeee si bachiii ko pareshan krke kissi de paate 😭😭💕, listen to your random talks, and make you smile. I know distance can be frustrating sometimes, but I hope you remember that even when we're not physically beside each other, we still get to share our thoughts, our silly moments, our days, and all those little things that make our story ours😭. Until we get to make more memories together, here's a tiny reminder that you're always someone very special to meeeee. Mwahhhhhhh 😭💗🫶🏻"},
+{title:"Open when you're happy",text:"Aleeee melaaaa achaaaa bachaaaa 😭🎀💗 If you're opening this while you're happy, then plssss vaisi hi rhwooooo 😭. Uk sometimes I wishhhh that tum itniiii hi zyada khushhh rhwo apni lifeee me without any tention 😭😭. tbhhhh humeeee hadh se zyada achaaa lgta hai jis din tum bhot khushhh hoti ho. Meraaaa bachaaaaa 😭🫶🏻"},
+{title:"Open when you can't sleep",text:"Aleeee leeeee bachuuuuu firsttt of all don't think that tum akele ho, hum hai naaa tumhareeee saathhh. Ukkk bachaaaa zaruri nhi hai that tum khudse itna sb theek kro nd handle krwoo. Past me jo hua ik bhot glt huaaaa buttt ab dekhooo naaaa, future dekho ek baarrr 😭. Socho merahhh bacha kitni special ho tummm hadh se zyada hooo 😭✨. Bss feel that tumhare side me hi hai hum nd tumse baat kr rhe hai 🫶🏻 nd fir acheeee se so jaooo merihhh achiii bachiiii 😭💗"}];
+const quizQuestions=[{q:"Which bike does Aman like the most?",opts:["S1000RR","Kawasaki Ninja H2R","Hayabusa"],a:0},{q:"Which is Aman's most fav song?",opts:["Perfect","Arz Kiya Hai","Sailor Song"],a:0},{q:"Which is Aman's most fav sports?",opts:["F1","Basketball","Volleyball"],a:0},{q:"Which is Aman's fav food?",opts:["Alfredo white sauce pasta","Biryani 😈","Ekaksha 😍"],a:2}];
+let z=20,quizAnswers=[],quizIndex=0,loveInterval=null,gardenPlots=Array(8).fill(0),gardenPoints=0,notesText=localStorage.getItem('ourNotes')||"Write your little thoughts here... 💗",missIndex=0;
+function updateClock(){document.getElementById('time').textContent=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}
+setInterval(updateClock,1000);updateClock();
+function makeIcons(){const icons=document.getElementById('icons'),dock=document.getElementById('dock');apps.forEach((a,i)=>{let b=document.createElement('button');b.className='desk-icon';b.innerHTML=`<span class="emoji">${a.emoji}</span><span>${a.name}</span>`;b.onclick=()=>openApp(a.id);icons.appendChild(b);if(i<11){let d=document.createElement('button');d.textContent=a.emoji;d.title=a.name;d.onclick=()=>openApp(a.id);dock.appendChild(d)}})}makeIcons();
+function openApp(id){const existing=document.querySelector(`.window[data-app="${id}"]`);if(existing){existing.classList.remove('minimized');existing.style.zIndex=++z;return}const app=apps.find(a=>a.id===id),win=document.createElement('section');win.className='window';win.dataset.app=id;win.style.zIndex=++z;win.innerHTML=`<div class="winbar"><div class="win-controls"><button class="close" title="Close"></button><button class="min" title="Minimize"></button><button class="max" title="Maximize"></button></div><div class="win-title">${app.emoji} ${app.name}</div></div><div class="win-content">${renderApp(id)}</div>`;document.getElementById('windows').appendChild(win);win.querySelector('.close').onclick=()=>{if(id==='meter'&&loveInterval)clearInterval(loveInterval);win.remove()};win.querySelector('.min').onclick=()=>win.classList.add('minimized');win.querySelector('.max').onclick=()=>win.classList.toggle('maximized');win.addEventListener('mousedown',()=>win.style.zIndex=++z);makeDraggable(win);initWindowApp(id,win)}
+function makeDraggable(win){const bar=win.querySelector('.winbar');let sx=0,sy=0,ox=0,oy=0,drag=false;bar.addEventListener('pointerdown',e=>{if(e.target.tagName==='BUTTON'||win.classList.contains('maximized'))return;drag=true;bar.setPointerCapture(e.pointerId);sx=e.clientX;sy=e.clientY;const r=win.getBoundingClientRect();ox=r.left;oy=r.top});bar.addEventListener('pointermove',e=>{if(!drag)return;const x=Math.max(0,Math.min(innerWidth-win.offsetWidth,ox+e.clientX-sx)),y=Math.max(0,Math.min(innerHeight-80,oy+e.clientY-sy));win.style.left=x+'px';win.style.top=y+'px';win.style.transform='none'});bar.addEventListener('pointerup',()=>drag=false)}
+function renderApp(id){switch(id){case'heart':return heartApp();case'reasons':return reasonsApp();case'forever':return foreverApp();case'miss':return missApp();case'quiz':return quizApp();case'surprise':return surpriseApp();case'garden':return gardenApp();case'openwhen':return openWhenApp();case'story':return storyApp();case'meter':return meterApp();case'hug':return hugApp();case'notes':return notesApp();case'music':return musicApp();case'photos':return photosApp();case'calendar':return calendarApp();case'internet':return internetApp();case'settings':return settingsApp();case'files':return filesApp()}}
+function heartApp(){return `<div style="max-width:650px;margin:auto;text-align:center"><div style="font-size:50px;animation:pulse 2s infinite">💗</div><h2>My Heart</h2><p style="line-height:1.9;text-align:left">Helluuuuuuuu melaaaaa bachaaaaaaa 😭🎀💗 I honestly don't even know where to begin cuzzzz 😭 bhottt saariiiii aisi things hai which I wanna tel uhhhh bbggg 😭🎀. Sometimes I just sit and think about how one person can become such a special part of your life😭, how someone can make your ordinary days feel beautiful and your worst days a little easier just by being thereeeeee 😭🫶🏻. And somehow, that's exactly what you've become for me. You're not just someone I love, you're someone jiski presence se hmee loved feel hota hai ureee someone jo mera itna zyada dhyaan rkhtaaaa hai 😭🎀. I made this little website because I wanted you to have something that feels like us, something you can open whenever you miss me, whenever you need a little smile, or whenever you just wanna be reminded of how much you mean to meeeee 😭🫶🏻. And I hope that as you explore every little corner of this world, you'll find a tiny piece of my heart waiting for you in each one. I love youuu so so much, merihhh wifeyyyyyy 😭💗🫶🏻</p></div>`}
+function reasonsApp(){return `<h2>100 little reasons why I love you 💞</h2><p class="muted">Every note is a little reminder. Tap or hover to lift them. 💗</p><div class="sticky-wall" id="reasonWall"></div>`}
+function foreverApp(){return `<h2 style="text-align:center">Our promises ♾️</h2><p style="text-align:center">Ywrrrr ekuuuhh sorrryhhhhh buttt hn genuinely ye promise real hai 😭😭</p><p class="muted" style="text-align:center">Little promises, hanging here forever. 💗</p><div class="promise-wall">${promises.map((p,i)=>`<div class="promise-wrap" style="animation-delay:${i%4*.35}s"><div class="string"></div><div class="promise">${p}</div></div>`).join('')}</div>`}
+function missApp(){return `<div class="christmas" id="christmas"><div id="snow"></div><h2 style="color:white">A little Christmas corner 🎄</h2><p>For the days you miss me a little extra.</p><div class="tree" id="tree">🎄</div><div class="tree-message" id="missMessage">${missMessages[0]}</div><button class="primary" onclick="toggleTree()">✨ Lights on / off</button> <button class="secondary" onclick="nextMiss()">Another message 💌</button></div>`}
+function quizApp(){return `<h2>How well do you know Aman? 🫶🏻</h2><p class="muted">Answer these little questions. Your surprise code is waiting at the end. 😭</p><div id="quizArea"></div>`}
+function surpriseApp(){return `<div style="max-width:500px;margin:auto;text-align:center"><div style="font-size:70px;animation:pulse 1.8s infinite">🎁</div><h2>Your little surprise</h2><p>Enter the secret code to open it. 💗</p><input id="surpriseCode" type="password" placeholder="Enter the code"><br><br><button class="primary" onclick="unlockSurprise()">Open my surprise 💌</button><div id="surpriseResult" style="margin-top:18px"></div></div>`}
+function gardenApp(){return `<h2>Our Love Garden 🌷</h2><p>Plant a seed, water it, and watch it grow. Every flower is a little memory. 💗</p><p><b>Garden points: <span id="gardenPoints">0</span></b></p><div class="garden">${gardenPlots.map((p,i)=>`<div class="plot" onclick="gardenAction(${i})" id="plot${i}">${p===0?'🌱':p===1?'🌿':p===2?'🌷':'🌸'}<small>Plot ${i+1}</small></div>`).join('')}</div><p class="muted">Tap an empty plot to plant. Tap again to water and grow your flower.</p><button class="secondary" onclick="resetGarden()">Start a fresh garden</button>`}
+function openWhenApp(){return `<h2>Open these only when needed 🐸🔪</h2><p class="muted">Little letters for different kinds of days. 💌</p><div class="grid">${openWhenLetters.map((l,i)=>`<button class="card" style="border:1px solid #f3d5e5;text-align:left;color:#805e78" onclick="showLetter(${i})"><div style="font-size:30px">${['🌧️','🌙','☀️','⭐'][i]}</div><b>${l.title}</b><p class="muted">Open this letter →</p></button>`).join('')}</div><div id="letterView" style="margin-top:15px"></div>`}
+function storyApp(){return `<h2>Our Story 📖</h2><p class="muted">A little timeline of us.</p><div style="border-left:3px solid #e8a7c7;margin:25px 0;padding-left:22px"><div class="card" style="margin-bottom:22px"><h3>July 💬</h3><p>The month we first talked. The beginning of something special.</p></div><div class="card" style="margin-bottom:22px"><h3>26 August 2025 💗</h3><p>The day we became us.</p></div><div class="card"><h3>Today ✨</h3><p>Still choosing each other, still making memories, still writing our story.</p></div></div><h3 style="text-align:center">Our story is still being written... and this is only the beginning. 💗</h3>`}
+function meterApp(){return `<div style="text-align:center;max-width:480px;margin:auto"><h2>Love Meter 💘</h2><p>Let's calculate how much love fits on this meter.</p><div class="meter-heart" id="meterHeart">💗</div><h1 id="meterValue" style="font-size:45px;color:#d66c9c">0%</h1><div class="meter-track"><div class="meter-fill" id="meterFill"></div></div><p id="meterText">Ready? Tap the button. 😭</p><br><button class="primary" id="meterButton" onclick="startMeter()">Calculate our love 💞</button> <button class="secondary" onclick="resetMeter()">Reset</button></div>`}
+function hugApp(){return `<div style="text-align:center;max-width:500px;margin:auto"><h2>A little hug for you 🫂</h2><p>Whenever you need one, open this.</p><div class="hug-wave"><span class="hug-heart">🫂</span></div><h3 id="hugText">Sending you the biggest virtual hugggg. 💗</h3><button class="primary" onclick="anotherHug()">Another hug please 🥺</button></div>`}
+function notesApp(){return `<h2>Little Notes 📝</h2><p class="muted">Your notes stay saved on this device.</p><textarea id="notesArea" rows="12" placeholder="Write something...">${escapeHTML(notesText)}</textarea><p><button class="primary" onclick="saveNotes()">Save note 💗</button> <span id="noteSaved" class="muted"></span></p>`}
+function musicApp(){return `<h2>Our Music 🎵</h2><p>Choose a song stored on this device.</p><input type="file" accept="audio/*" id="musicFile"><audio id="audioPlayer" controls style="width:100%;margin-top:20px"></audio><p class="muted">Your selected audio plays locally in this window.</p>`}
+function photosApp(){return `<h2>Our Photos 🖼️</h2><p>Choose photos from this device to view them here.</p><input type="file" id="photoFiles" accept="image/*" multiple><div class="grid" id="photoGrid" style="margin-top:18px"></div>`}
+function calendarApp(){return `<h2>Our Little Calendar 📅</h2><div class="card"><h3>26 August 2025 💗</h3><p>Our special date.</p><p id="daysTogether"></p></div><div class="card" style="margin-top:12px"><h3>July 💬</h3><p>The month we first talked.</p></div>`}
+function internetApp(){return `<h2>Little Internet 🌐</h2><p>Some places to explore.</p><div class="grid"><a class="card" href="https://www.google.com" target="_blank">🔎 Google</a><a class="card" href="https://www.youtube.com" target="_blank">▶️ YouTube</a><a class="card" href="https://www.pinterest.com" target="_blank">📌 Pinterest</a></div>`}
+function settingsApp(){return `<h2>Settings ⚙️</h2><p>Change the desktop atmosphere.</p><div class="grid"><button class="card" onclick="setWallpaper(1)">🌸 Pink dream</button><button class="card" onclick="setWallpaper(2)">💜 Lavender sky</button><button class="card" onclick="setWallpaper(3)">🌌 Midnight pastel</button></div>`}
+function filesApp(){return `<h2>My Files 📁</h2><div class="grid"><div class="card">💗 MyHeart.exe <p class="muted">A little letter.</p></div><div class="card">♾️ Forever.exe <p class="muted">Our promises.</p></div><div class="card">📖 OurStory.exe <p class="muted">Our timeline.</p></div><div class="card">💌 OpenWhen.exe <p class="muted">Letters for you.</p></div></div>`}
+function escapeHTML(str){return String(str).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function initWindowApp(id,win){if(id==='reasons'){const wall=win.querySelector('#reasonWall'),all=[...reasons,...Array.from({length:80},(_,i)=>reasons[i%reasons.length])];wall.innerHTML=all.map((r,i)=>`<div class="sticky" style="--rot:${(i%5-2)*2}deg">${i+1}. ${r}</div>`).join('')}
+if(id==='miss')createSnow(win);if(id==='quiz')renderQuiz(win);if(id==='garden')updateGarden(win);
+if(id==='calendar'){const days=Math.floor((Date.now()-new Date('2025-08-26T00:00:00').getTime())/86400000);win.querySelector('#daysTogether').textContent=days>=0?`${days} days since our special date. 💗`:'Counting down to our day.'}
+if(id==='music')win.querySelector('#musicFile').onchange=e=>{const file=e.target.files[0];if(file)win.querySelector('#audioPlayer').src=URL.createObjectURL(file)};
+if(id==='photos')win.querySelector('#photoFiles').onchange=e=>{const grid=win.querySelector('#photoGrid');grid.innerHTML='';[...e.target.files].forEach(file=>{const img=document.createElement('img');img.src=URL.createObjectURL(file);img.className='photo-frame';grid.appendChild(img)})}}
+function toggleTree(){const tree=document.querySelector('#tree');if(tree)tree.classList.toggle('lit')}
+function nextMiss(){const el=document.querySelector('#missMessage');if(!el)return;missIndex=(missIndex+1)%missMessages.length;el.textContent=missMessages[missIndex]}
+function createSnow(win){const snow=win.querySelector('#snow');for(let i=0;i<35;i++){const f=document.createElement('span');f.className='snowflake';f.textContent='❄';f.style.left=Math.random()*100+'%';f.style.animationDuration=(4+Math.random()*7)+'s';f.style.animationDelay=(-Math.random()*8)+'s';f.style.fontSize=(8+Math.random()*12)+'px';snow.appendChild(f)}}
+function renderQuiz(win){const area=win.querySelector('#quizArea');quizAnswers=[];quizIndex=0;showQuizQuestion(area)}
+function showQuizQuestion(area){if(quizIndex>=quizQuestions.length){finishQuiz(area);return}const q=quizQuestions[quizIndex];area.innerHTML=`<div class="card"><p class="muted">QUESTION ${quizIndex+1} OF ${quizQuestions.length}</p><h3>${q.q}</h3>${q.opts.map((o,i)=>`<button class="quiz-option" onclick="chooseAnswer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('')}<p class="muted">Choose one answer.</p></div>`;window.currentQuizArea=area}
+function chooseAnswer(i){quizAnswers[quizIndex]=i;quizIndex++;showQuizQuestion(window.currentQuizArea)}
+function finishQuiz(area){const correct=quizAnswers.filter((a,i)=>a===quizQuestions[i].a).length,message=correct===1?'🐸🔪 kutttiiii':correct===2?'Bhk batmiz 😭':'Awww finished the quiz 😭💗';area.innerHTML=`<div class="card" style="text-align:center"><h2>Quiz complete! 🎀</h2><h3>${message}</h3><p>You got ${correct} out of ${quizQuestions.length} correct.</p><p>Your surprise code is:</p><h1 style="letter-spacing:7px;color:#d16d9d">121107</h1><p class="muted">Use it in Surprise.exe 💌</p></div>`}
+function unlockSurprise(){const input=document.querySelector('#surpriseCode'),result=document.querySelector('#surpriseResult');if(!input||!result)return;if(input.value==='121107'){result.innerHTML=`<h3>YOU FOUND ITTT 😭🎀💗</h3><div style="background:#fff0f7;padding:12px;border-radius:18px"><img class="photo-frame" src="assets/surprise-photo.png" alt="Your surprise photo" onerror="this.style.display='none';document.getElementById('photoMissing').style.display='block'"><p id="photoMissing" style="display:none">Put your photo at <b>assets/surprise-photo.png</b> to show it here. 💗</p></div><p>One little surprise, just for you. 🫶🏻</p>`}else result.innerHTML='<p style="color:#d36d9e">Wrong codeeee 😭 try again!</p>'}
+function gardenAction(i){if(gardenPlots[i]===0){gardenPlots[i]=1;gardenPoints+=1}else if(gardenPlots[i]===1){gardenPlots[i]=2;gardenPoints+=2}else if(gardenPlots[i]===2){gardenPlots[i]=3;gardenPoints+=3}else gardenPoints+=1;updateGarden()}
+function updateGarden(target){const win=target||document.querySelector('.window[data-app="garden"]');if(!win)return;const score=win.querySelector('#gardenPoints');if(score)score.textContent=gardenPoints;gardenPlots.forEach((p,i)=>{const el=win.querySelector('#plot'+i);if(!el)return;el.innerHTML=`<span class="${p===3?'flower':''}">${p===0?'🌱':p===1?'🌿':p===2?'🌷':'🌸'}</span><small>Plot ${i+1}</small>`})}
+function resetGarden(){gardenPlots=Array(8).fill(0);gardenPoints=0;updateGarden()}
+function showLetter(i){
+ const l=openWhenLetters[i];
+ if(!l)return;
+ const overlay=document.createElement('div');
+ overlay.className='letter-overlay';
+ overlay.style.zIndex=++z;
+ const popup=document.createElement('section');
+ popup.className='letter-popup';
+ const head=document.createElement('div');
+ head.className='letter-popup-head';
+ const title=document.createElement('div');
+ title.className='letter-popup-title';
+ title.textContent='💌 '+l.title;
+ const close=document.createElement('button');
+ close.className='letter-popup-close';
+ close.type='button';
+ close.textContent='×';
+ close.setAttribute('aria-label','Close letter');
+ const body=document.createElement('div');
+ body.className='letter-popup-body';
+ body.textContent=l.text;
+ const dismiss=()=>overlay.remove();
+ close.addEventListener('click',dismiss);
+ overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss()});
+ head.append(title,close);
+ popup.append(head,body);
+ overlay.appendChild(popup);
+ document.getElementById('windows').appendChild(overlay);
+}
+function startMeter(){const win=document.querySelector('.window[data-app="meter"]');if(!win)return;if(loveInterval)clearInterval(loveInterval);let n=0;const value=win.querySelector('#meterValue'),fill=win.querySelector('#meterFill'),msg=win.querySelector('#meterText'),heart=win.querySelector('#meterHeart'),btn=win.querySelector('#meterButton');btn.disabled=true;btn.textContent='Calculating... 💗';msg.textContent='Measuring something immeasurable...';loveInterval=setInterval(()=>{n+=3;if(n<=100){value.textContent=n+'%';fill.style.width=n+'%'}else if(n<160){value.textContent=n+'%';fill.style.width='100%';heart.classList.add('glitch')}else{clearInterval(loveInterval);loveInterval=null;value.textContent='∞%';msg.textContent='ERROR: LOVE EXCEEDS MAXIMUM CAPACITY 😭💗';heart.textContent='💘';heart.classList.remove('glitch');btn.disabled=false;btn.textContent='Calculate again 💞'}},65)}
+function resetMeter(){if(loveInterval)clearInterval(loveInterval);loveInterval=null;const win=document.querySelector('.window[data-app="meter"]');if(!win)return;win.querySelector('#meterValue').textContent='0%';win.querySelector('#meterFill').style.width='0%';win.querySelector('#meterText').textContent='Ready? Tap the button. 😭';win.querySelector('#meterHeart').textContent='💗';win.querySelector('#meterHeart').classList.remove('glitch');win.querySelector('#meterButton').disabled=false;win.querySelector('#meterButton').textContent='Calculate our love 💞'}
+const hugMessages=["Sending you the biggest virtual hugggg. 💗","One very tight virtual hug. 🫂","Here's a little reminder to take a breath and rest. 🌷","Imagine a warm blanket and a peaceful moment. 💞","You're appreciated more than you know. 🥹"];
+function anotherHug(){const el=document.querySelector('#hugText');if(!el)return;el.textContent=hugMessages[Math.floor(Math.random()*hugMessages.length)];for(let i=0;i<8;i++)spawnHeart()}
+function spawnHeart(){const h=document.createElement('div');h.className='heart-float';h.textContent=['💗','💕','💖','✨'][Math.floor(Math.random()*4)];h.style.left=Math.random()*100+'vw';h.style.bottom='-30px';h.style.fontSize=(15+Math.random()*20)+'px';document.getElementById('desktop').appendChild(h);setTimeout(()=>h.remove(),4200)}
+setInterval(()=>{if(Math.random()>.45)spawnHeart()},1800);
+function saveNotes(){const area=document.querySelector('#notesArea');if(!area)return;notesText=area.value;localStorage.setItem('ourNotes',notesText);document.querySelector('#noteSaved').textContent=' Saved 💗'}
+function setWallpaper(n){const d=document.getElementById('desktop'),bg=['radial-gradient(circle at 15% 15%,#fff4fa,transparent 35%),linear-gradient(135deg,#f8cce0,#e8d8ff 55%,#c8dcff)','radial-gradient(circle at 80% 10%,#fff,transparent 25%),linear-gradient(135deg,#d8d0ff,#c7d7ff,#e8d8ff)','radial-gradient(circle at 50% 10%,#67648f,transparent 40%),linear-gradient(135deg,#24274a,#54517b,#b3a3d5)'];d.style.background=bg[n-1]}
+</script>
+</body>
+</html>
